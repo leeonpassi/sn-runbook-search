@@ -1,0 +1,9 @@
+v1 E17 => KB0000101 PASS
+v2 E17 front feeder => KB0000102 PASS
+v2 E21 => KB0000103 PASS
+v2 network disconnected => Manual §8 PASS
+v2 receipt comes out blank => KB0000103 PASS
+v2 E99 printer => None PASS
+v3 E17 => None PASS
+v2 What is the vacation policy? => None PASS
+Correct top source or abstention 8 / 8

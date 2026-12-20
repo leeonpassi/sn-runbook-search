@@ -2,24 +2,36 @@
 
 [ServiceNow AI Search supports hybrid retrieval](https://www.servicenow.com/docs/r/platform-administration/ai-search/hybrid-search-ais.html). This experiment combines synthetic KB excerpts with vendor manual sections and excludes incompatible firmware before ranking. Measure wrong-version citations and unanswered questions separately.
 
-Pass the installed version from the work order asset and the technician's question. Compare E17 on v1 and v2, then try E99. Each passage is one complete instruction. SQLite FTS5 BM25 and a small hand-coded concept vector index feed the weighted reciprocal rank fusion adapted from Week 15 agentic_rag_local.ipynb hybrid_query. Vector similarity breaks ties. The answer quotes source passages directly. Version and quote checks establish provenance only. Broad questions can retrieve irrelevant passages.
+Adapted Week 15 hybrid_query rank fusion. The answer is extractive and includes exact quotes and offsets. Before starting the server run `python app.py` once against a fresh data directory to seed five fictional passages. Never seed an existing catalog.
 
-For optional learned embeddings install sentence-transformers and set MINILM=1 before launch (downloads all-MiniLM-L6-v2). The default offline tests cover the concept vectors only. Calibrate the threshold separately for learned embeddings. Before connecting kb_knowledge or real manuals enforce caller permissions, publication status and validity before indexing.
+For learned mode install `python -m pip install -r models.txt` and export MINILM=1 and RERANK=1 **before both seeding and serving**. Use a separate DATA_DIR for each model. First use may download model files. Run `python evaluate.py` for the eight-case smoke benchmark.
 
-## Run locally with Python 3.12
+## Documentation
 
-Use synthetic data only. Bind to loopback. This prototype has no production identity or access controls and makes no ServiceNow writes. For a sandbox integration deploy behind an authenticated HTTPS endpoint reachable by your instance or MID Server. Use the interactive API at /docs to inspect the schema.
+[Architecture decisions and diagram](docs/ARCHITECTURE.md) · [ServiceNow integration](docs/SERVICENOW.md) · [OpenAPI](docs/openapi.json) · [Deployment and recovery](docs/OPERATIONS.md)
+
+## Local demonstration
+
+Use Python 3.12 in the repository root. Generate credentials once. Keep .env private. The tests use temporary storage.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest
-python -m uvicorn app:app
+python -m unittest -v
+python bootstrap.py
+python app.py
+python serve.py
 ```
 
-In another terminal run the example below.
+In a second terminal in the same directory use the generated token. The interactive API is at http://127.0.0.1:8000/docs.
 
 ```sh
-curl "http://127.0.0.1:8000/ask?version=v2&question=E17"
+TOKEN=$(grep '^FIELD_TOKEN=' .env | cut -d= -f2-)
+curl -sS -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"version":"v2","question":"E17 front feeder"}' http://127.0.0.1:8000/ask
 ```
+
+## Release scope
+
+Single-node reference application for synthetic data. ServiceNow configuration, Docker execution, production load, identity federation and recovery drills require separate verification. The repository contains no customer records or live credentials.
