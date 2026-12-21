@@ -1,0 +1,20 @@
+name: sn-runbook-search
+services:
+  api:
+    image: localhost/sn-runbook-search:local
+    build:
+      context: .
+      target: runtime
+    environment:
+      ACCESS_KEYS: "${ACCESS_KEYS:?Generate credentials with python3 bootstrap.py}"
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8103}:8000"
+    volumes:
+      - state:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    stop_grace_period: 60s
+volumes:
+  state: {}

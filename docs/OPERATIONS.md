@@ -44,4 +44,4 @@ sum(rate(workflow_seconds_count{status=~"5..",route!="/health"}[5m]))
 
 ## Production exit criteria
 
-Replace role-wide keys with verified workload identity and per-user authorization. Enforce tenant isolation, source ACL parity, encrypted storage and retention. Pin transitive dependencies and container digests, scan the image and validate egress policy. Load-test realistic distributions and dependency outages. Move state to a transactional shared store and add distributed coordination before adding replicas. Independently review threat boundaries and rehearse rollback on a subproduction instance.
+Replace role-wide keys with verified workload identity and per-user authorization. Enforce tenant isolation, source ACL parity, encrypted storage and retention. Review locked dependencies and pin container digests, scan the image and validate egress policy. Load-test realistic distributions and dependency outages. Move state to a transactional shared store and add distributed coordination before adding replicas. Independently review threat boundaries and rehearse rollback on a subproduction instance.

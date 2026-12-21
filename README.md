@@ -6,6 +6,14 @@ Adapted Week 15 hybrid_query rank fusion. The answer is extractive and includes 
 
 For learned mode install `python -m pip install -r models.txt` and export MINILM=1 and RERANK=1 **before both seeding and serving**. Use a separate DATA_DIR for each model. First use may download model files. Run `python evaluate.py` for the eight-case smoke benchmark.
 
+## Docker deployment
+
+For Docker Compose or macOS Podman Desktop with a running VM, use `./stack.sh up`, `./stack.sh ps` and `./stack.sh down`. The launcher generates missing local credentials once. It preserves the named volume on shutdown.
+
+From a fresh checkout run `python3 bootstrap.py` once, then `docker compose up --build -d --wait`. Open [API docs](http://127.0.0.1:8103/docs). The API uses a named volume and binds to loopback. Follow the [deployment guide](docs/DEPLOY.md) for prerequisites, Podman, testing, rollback and release checks.
+
+**ServiceNow packaging** · The Python service runs outside the instance. The repository supplies a Flow Designer script template and manual configuration steps. It contains no Now SDK package, scoped app metadata or installable update set.
+
 ## Documentation
 
 [Architecture decisions and diagram](docs/ARCHITECTURE.md) · [ServiceNow integration](docs/SERVICENOW.md) · [OpenAPI](docs/openapi.json) · [Deployment and recovery](docs/OPERATIONS.md)

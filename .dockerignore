@@ -1,5 +1,6 @@
 *
-!requirements.txt
+!requirements.lock
 !app.py
 !runtime.py
 !evidence.py
+!test_app.py
