@@ -16,3 +16,25 @@ jobs:
       - run: docker build --target test -t workflow:test .
       - run: docker build --target runtime -t workflow:local .
       - run: python smoke.py workflow:local
+  servicenow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NO_TELEMETRY: '1'
+    defaults:
+      run:
+        working-directory: servicenow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - run: node --test dispatch.test.cjs
+      - run: npx --no-install now-sdk pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoped-app
+          path: servicenow/target/*.zip
+          if-no-files-found: error

@@ -1,3 +1,5 @@
+> For the native request workflow use the [Now SDK guide](NOW-SDK.md). This page covers an optional Flow Designer alternative. Reuse the packaged REST message if installed. Avoid duplicate triggers.
+
 # ServiceNow integration guide
 
 ## Configure in a sandbox

@@ -12,7 +12,7 @@ For Docker Compose or macOS Podman Desktop with a running VM, use `./stack.sh up
 
 From a fresh checkout run `python3 bootstrap.py` once, then `docker compose up --build -d --wait`. Open [API docs](http://127.0.0.1:8103/docs). The API uses a named volume and binds to loopback. Follow the [deployment guide](docs/DEPLOY.md) for prerequisites, Podman, testing, rollback and release checks.
 
-**ServiceNow packaging** · The Python service runs outside the instance. The repository supplies a Flow Designer script template and manual configuration steps. It contains no Now SDK package, scoped app metadata or installable update set.
+**ServiceNow packaging** · [Now SDK scoped application](docs/NOW-SDK.md) for Field Instructions. The app creates a request table, access controls, a navigator module, business rules and an outbound REST message. The Python API runs separately.
 
 ## Documentation
 

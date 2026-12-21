@@ -1,0 +1,6 @@
+{
+  "scope": "x_lab_runbook",
+  "scopeId": "560e27e0da8248179858157350904e2e",
+  "name": "Field Instructions",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}
