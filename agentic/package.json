@@ -1,0 +1,21 @@
+{
+  "name": "x-snc-ai-runbook",
+  "version": "1.0.0",
+  "description": "Runbook Search Live",
+  "license": "UNLICENSED",
+  "imports": {
+    "#now:*": "./@types/servicenow/fluent/*/index.js"
+  },
+  "scripts": {
+    "build": "node bundle.mjs && now-sdk build"
+  },
+  "devDependencies": {
+    "@servicenow/glide": "27.0.5",
+    "@servicenow/sdk": "4.14.0",
+    "typescript": "5.5.4",
+    "esbuild": "0.28.1",
+    "@servicenow/aiux": "23.41.7",
+    "lit": "3.3.3"
+  },
+  "private": true
+}
