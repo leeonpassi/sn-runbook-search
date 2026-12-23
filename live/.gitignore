@@ -1,0 +1,7 @@
+node_modules
+dist/
+target/
+.now/
+@types/
+src/client/bundle.js
+.env*

@@ -1,3 +1,13 @@
+# Runbook Search Live
+
+Find a published procedure that explicitly covers the installed firmware.
+
+**[Download ServiceNow update set](https://github.com/leeonpassi/sn-runbook-search/releases/download/live-v1.0.0/x_snc_wf_runbook.xml)** · [Installation and workflow guide](live/README.md) · [Source](live/)
+
+Import the XML in a development instance, preview and commit, then open **Runbook Search → Live workspace**. The scoped app runs on ServiceNow and saves review outcomes. The earlier project below is separate and is not required for this release.
+
+---
+
 # Firmware-aware field service search
 
 [ServiceNow AI Search supports hybrid retrieval](https://www.servicenow.com/docs/r/platform-administration/ai-search/hybrid-search-ais.html). This experiment combines synthetic KB excerpts with vendor manual sections and excludes incompatible firmware before ranking. Measure wrong-version citations and unanswered questions separately.
